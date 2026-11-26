@@ -34,6 +34,8 @@ jobs:
 
       - name: Install dependencies
         run: pipenv install --dev --deploy
+        env:
+          CFLAGS: "-Wno-error=incompatible-pointer-types"
 
       - name: Run lint
         run: pipenv run lint
@@ -55,6 +57,8 @@ jobs:
 
       - name: Install dependencies
         run: pipenv install --dev --deploy
+        env:
+          CFLAGS: "-Wno-error=incompatible-pointer-types"
 
       - name: Run tests
         run: pipenv run test
